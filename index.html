@@ -1,0 +1,37 @@
+<!doctype html><html lang="hi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11182d"><link rel="manifest" href="manifest.json">
+<title>Arun Poster & Reels AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070a14;color:#fff;font-family:Arial,sans-serif}.app{max-width:480px;margin:auto;min-height:100vh;background:linear-gradient(#121a31,#080b15);padding-bottom:30px}
+header{padding:18px;display:flex;justify-content:space-between}.logo{font-size:20px;font-weight:900}.v{background:#7448ff;padding:6px 9px;border-radius:20px;font-size:11px}
+h1{margin:14px 18px 5px;font-size:28px}.muted{margin:0 18px 18px;color:#adb7d0}.card{margin:14px 18px;padding:17px;background:#151e37;border:1px solid #2d3857;border-radius:18px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:12px;padding:13px;font-weight:800;font-size:14px}.purple{background:#7147ff;color:white}.dark{background:#293653;color:white}
+input,textarea,select{width:100%;padding:12px;margin-top:7px;background:#0b1121;color:white;border:1px solid #3b4867;border-radius:11px;font-size:15px}textarea{min-height:85px}label{display:block;font-weight:bold;font-size:14px;margin-top:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.preview{display:none;margin-top:15px}.poster{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#17132d,#712da0)}.poster img{position:absolute;width:100%;height:72%;object-fit:cover;inset:0}.shade{position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.92) 80%)}.content{position:absolute;z-index:2;bottom:15px;padding:16px}.tag{background:#e52d35;padding:5px 9px;border-radius:5px;font-size:11px;font-weight:bold}.content h2{font-size:25px;margin:9px 0;text-shadow:2px 2px 5px #000}.content small{color:#ddd}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#273451;padding:11px 16px;border-radius:12px;display:none}
+</style></head><body><div class="app">
+<header><div class="logo">🔥 Arun Poster & Reels AI</div><div class="v">V4</div></header>
+<h1>AI Poster Creator</h1><p class="muted">Photo + Text → Stylish Poster</p>
+<div class="card">
+<div class="actions"><button class="btn purple" id="galleryBtn">🖼️ Gallery</button><button class="btn dark" id="cameraBtn">📷 Camera</button></div>
+<input id="gallery" type="file" accept="image/*" hidden><input id="camera" type="file" accept="image/*" capture="environment" hidden>
+<div id="upload" style="height:150px;border:2px dashed #536083;border-radius:14px;margin-top:10px;display:flex;align-items:center;justify-content:center;text-align:center;color:#adb7d0;overflow:hidden">Gallery या Camera चुनें</div>
+<label>✍️ Poster Text</label><textarea id="text" placeholder="जैसे: हनुमान जी की कृपा सदैव बनी रहे"></textarea>
+<div class="grid"><div><label>Category</label><select id="cat"><option>Bhakti</option><option>Breaking News</option><option>Festival</option><option>Business</option><option>Motivation</option></select></div><div><label>Style</label><select id="style"><option>Cinematic</option><option>3D</option><option>Devotional</option><option>News</option><option>Modern</option></select></div></div>
+<label>📐 Format</label><select id="format"><option value="9/16">Instagram / Reels</option><option value="16/9">YouTube</option><option value="1/1">Square</option></select>
+<button class="btn purple" style="width:100%;margin-top:15px" id="generate">✨ Generate Poster</button>
+<div class="preview" id="preview"><div class="poster" id="poster"><img id="posterImg"><div class="shade"></div><div class="content"><span class="tag" id="tag">BHAKTI</span><h2 id="posterText">आपका Poster</h2><small>Arun Poster & Reels AI</small></div></div>
+<button class="btn dark" style="width:100%;margin-top:10px" id="save">💾 Save Design</button></div>
+</div></div><div class="toast" id="toast"></div>
+<script>
+let data="";
+const $=id=>document.getElementById(id);
+function choose(id){$(id).click()}
+$("galleryBtn").onclick=()=>choose("gallery");$("cameraBtn").onclick=()=>choose("camera");
+function load(input){const f=input.files?.[0];if(!f)return;const r=new FileReader();r.onload=e=>{data=e.target.result;$("posterImg").src=data;$("upload").innerHTML='<img src="'+data+'" style="width:100%;height:100%;object-fit:cover">';toast("📷 फोटो चुन ली गई")};r.readAsDataURL(f)}
+$("gallery").onchange=e=>load(e.target);$("camera").onchange=e=>load(e.target);
+$("generate").onclick=()=>{$("posterText").textContent=$("text").value||"आपका Poster";$("tag").textContent=$("cat").value.toUpperCase();$("poster").style.aspectRatio=$("format").value;$("preview").style.display="block";toast("✨ Poster तैयार है")};
+$("save").onclick=()=>{localStorage.setItem("arunPoster",JSON.stringify({text:$("text").value,category:$("cat").value,style:$("style").value,format:$("format").value,image:data}));toast("💾 Design save हो गया")};
+function toast(t){$("toast").textContent=t;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",1800)}
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
